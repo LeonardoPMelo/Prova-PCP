@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prova Seletiva – Analista de PCP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #E8192C;
+    --dark: #111114;
+    --mid: #1e1e24;
+    --card: #242430;
+    --border: #33333f;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --teal: #00CC99;
+    --blue: #00AAFF;
+    --amber: #FF8C00;
+    --purple: #8B5CF6;
+  }
+
+  @media print {
+    @page { margin: 16mm 14mm; }
+    body { background: white !important; color: #111 !important; padding: 0 !important; }
+    .container { max-width: 100% !important; }
+    .page { background: white !important; border: none !important; box-shadow: none !important; overflow: visible !important; }
+
+    /* Color fills */
+    .header-bar { background: #E8192C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-label { background: #E8192C !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; color: white !important; }
+    .q-number { background: #E8192C !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .disc-num { background: #8B5CF6 !important; color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .gab-cell .gc-ans.filled { background: #FF8C00 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Text colors */
+    body * { color: #111 !important; }
+    .header-bar * { color: white !important; }
+    .section-label * { color: white !important; }
+    .q-number, .q-number .q-pts { color: white !important; }
+    .disc-num, .disc-num .d-pts { color: white !important; }
+    .gab-cell .gc-ans.filled { color: #111 !important; }
+
+    /* Block backgrounds */
+    .question-block { background: #f9f9f9 !important; border: 1px solid #ddd !important; }
+    .discursive-block { background: #f9f9f9 !important; border: 1px solid #ddd !important; }
+    .reading-box { background: #f4f4f4 !important; border: 1px solid #ccc !important; border-left: 4px solid #00CC99 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .answer-box { background: white !important; border: 1px dashed #bbb !important; }
+    .answer-line { border-bottom: 1px solid #ccc !important; }
+    .candidate-area { background: #f4f4f4 !important; border: 1px solid #ccc !important; }
+    .instructions { background: #eef7ff !important; border-left: 3px solid #00AAFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .meta-strip { background: #f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .gabarito-sheet { background: #fffbf0 !important; border: 1px solid #ccc !important; border-top: 3px solid #FF8C00 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .test-footer { background: #f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .divider { background: #ddd !important; }
+
+    /* PAGE BREAK RULES - keep each block intact */
+    .question-block   { break-inside: avoid; page-break-inside: avoid; }
+    .discursive-block { break-inside: avoid; page-break-inside: avoid; }
+    .reading-box      { break-inside: avoid; page-break-inside: avoid; }
+    .candidate-area   { break-inside: avoid; page-break-inside: avoid; }
+    .gabarito-sheet   { break-inside: avoid; page-break-inside: avoid; }
+    .test-footer      { break-inside: avoid; page-break-inside: avoid; }
+    .meta-strip       { break-inside: avoid; page-break-inside: avoid; }
+    .instructions     { break-inside: avoid; page-break-inside: avoid; }
+    .section-label    { break-after: avoid;  page-break-after: avoid; }
+
+    .print-btn { display: none !important; }
+  }
+
+  body {
+    background: #0a0a0f;
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .print-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 24px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%);
+    transition: opacity .2s;
+  }
+  .print-btn:hover { opacity: .85; }
+
+  .page {
+    background: var(--mid);
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 48px rgba(0,0,0,.5);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header-bar {
+    background: var(--red);
+    padding: 28px 36px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-bar::after {
+    content: '';
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 200px; height: 200px;
+    border: 3px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+  }
+  .header-bar::before {
+    content: '';
+    position: absolute;
+    right: 20px; top: 20px;
+    width: 120px; height: 120px;
+    border: 3px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+  }
+  .company-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,.7);
+    margin-bottom: 4px;
+  }
+  .test-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 2px;
+    color: white;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .test-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: rgba(255,255,255,.75);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* META STRIP */
+  .meta-strip {
+    background: var(--dark);
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .meta-item {
+    flex: 1;
+    padding: 14px 20px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .meta-item:last-child { border-right: none; }
+  .meta-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .meta-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: .5px;
+  }
+
+  /* CANDIDATE AREA */
+  .candidate-area {
+    background: var(--card);
+    margin: 24px 28px;
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    display: flex;
+    gap: 24px;
+  }
+  .candidate-field {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .candidate-field label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .candidate-field .field-line {
+    border-bottom: 1px solid var(--border);
+    height: 26px;
+  }
+
+  /* INSTRUCTIONS */
+  .instructions {
+    margin: 0 28px 24px;
+    background: rgba(0,170,255,.07);
+    border-left: 3px solid var(--blue);
+    padding: 14px 18px;
+  }
+  .instructions p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  .instructions strong { color: var(--blue); }
+
+  /* SECTIONS */
+  .section {
+    margin: 0 0 8px;
+    padding: 0 28px;
+  }
+
+  .section-label {
+    background: var(--red);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px 8px 28px;
+    margin: 0 -28px 20px;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%);
+  }
+  .section-label .s-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,.6);
+    text-transform: uppercase;
+  }
+  .section-label .s-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: white;
+  }
+  .section-label .s-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255,255,255,.55);
+    letter-spacing: 1px;
+    margin-left: 4px;
+  }
+
+  /* READING TEXT */
+  .reading-box {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+    padding: 18px 22px;
+    margin-bottom: 22px;
+  }
+  .reading-box .read-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .reading-box .read-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(0,204,153,.2);
+  }
+  .reading-box p {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #c8c8dc;
+    text-align: justify;
+  }
+  .reading-box p + p { margin-top: 10px; }
+
+  /* QUESTION BLOCK */
+  .question-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .question-block:hover { border-color: rgba(232,25,44,.3); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .q-number {
+    background: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: white;
+    padding: 10px 14px;
+    min-width: 52px;
+    text-align: center;
+    line-height: 1;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .q-number .q-pts {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.6);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .q-body {
+    padding: 14px 18px;
+    flex: 1;
+  }
+  .q-text {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .q-text em {
+    color: var(--amber);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* OPTIONS */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .option:hover {
+    background: rgba(232,25,44,.08);
+    border-color: rgba(232,25,44,.2);
+  }
+  .opt-letter {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+    min-width: 20px;
+    letter-spacing: .5px;
+  }
+  .opt-text {
+    font-size: 13.5px;
+    color: #bbbbcc;
+    line-height: 1.5;
+  }
+
+  /* ANSWER BUBBLE GRID */
+  .bubble-grid {
+    background: var(--dark);
+    margin: 0 28px 24px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+  }
+  .bubble-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .bubble-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .bubble-qnum {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 28px;
+  }
+  .bubble {
+    width: 28px; height: 28px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .15s;
+    user-select: none;
+  }
+  .bubble:hover {
+    border-color: var(--red);
+    color: var(--red);
+    background: rgba(232,25,44,.1);
+  }
+  .bubble.marked {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+  }
+
+  /* DISCURSIVE */
+  .discursive-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .disc-header {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(139,92,246,.08);
+    border-bottom: 1px solid var(--border);
+  }
+  .disc-num {
+    background: var(--purple);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: white;
+    padding: 10px 14px;
+    min-width: 52px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+  .disc-num .d-pts {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.6);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .disc-body {
+    padding: 14px 18px;
+    flex: 1;
+  }
+  .disc-text {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .answer-box {
+    background: rgba(255,255,255,.03);
+    border: 1px dashed var(--border);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .answer-line {
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    height: 22px;
+  }
+
+  /* FOOTER */
+  .test-footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+  .footer-right {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--red);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 28px;
+  }
+
+  /* GABARITO SHEET */
+  .gabarito-sheet {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--amber);
+    margin: 24px 28px;
+    padding: 18px 22px;
+  }
+  .gab-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--amber);
+    margin-bottom: 4px;
+  }
+  .gab-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .gab-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gab-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 42px;
+  }
+  .gab-cell .gc-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .5px;
+  }
+  .gab-cell .gc-ans {
+    width: 34px; height: 34px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .gab-cell .gc-ans.filled {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #111;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <button class="print-btn" onclick="window.print()">
+    🖨️ Imprimir / Salvar PDF
+  </button>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="header-bar">
+      <div class="company-name">Processo Seletivo Interno</div>
+      <div class="test-title">Prova de Conhecimentos</div>
+      <div class="test-subtitle">Auxiliar de PCP — Planejamento e Controle da Produção</div>
+    </div>
+
+    <!-- META -->
+    <div class="meta-strip">
+      <div class="meta-item">
+        <span class="meta-label">Questões Objetivas</span>
+        <span class="meta-value">12 questões</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Questões Discursivas</span>
+        <span class="meta-value">2 questões</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Pontuação Total</span>
+        <span class="meta-value">100 pontos</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Duração Sugerida</span>
+        <span class="meta-value">90 minutos</span>
+      </div>
+    </div>
+
+    <!-- CANDIDATE -->
+    <div class="candidate-area">
+      <div class="candidate-field">
+        <label>Nome completo</label>
+        <div class="field-line"></div>
+      </div>
+      <div class="candidate-field" style="max-width:160px">
+        <label>Data</label>
+        <div class="field-line"></div>
+      </div>
+      <div class="candidate-field" style="max-width:120px">
+        <label>Nota</label>
+        <div class="field-line"></div>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="instructions">
+      <p>
+        <strong>Instruções:</strong> Leia cada questão com atenção antes de responder. Nas questões objetivas, marque <strong>apenas uma</strong> alternativa. Nas questões discursivas, responda de forma clara e organizada. Não é permitido o uso de calculadora. Consulte o <em>gabarito oficial</em> somente após a entrega.
+      </p>
+    </div>
+
+    <!-- ============================= -->
+    <!-- PARTE 1 – INTERPRETAÇÃO       -->
+    <!-- ============================= -->
+    <div class="section">
+      <div class="section-label">
+        <span class="s-num">Parte 01</span>
+        <span class="s-title">Interpretação de Texto</span>
+        <span class="s-tag">Q. 01 a 03 · 5 pts cada</span>
+      </div>
+
+      <div class="reading-box">
+        <div class="read-tag">Leia o texto a seguir antes de responder as questões 01, 02 e 03</div>
+        <p>
+          A empresa Stickfran fabrica fitas, elasticos e atacadores em diferentes cores e tamanhos para clientes em todo o Brasil. O setor de Planejamento e Controle da Produção — conhecido pela sigla <strong>PCP</strong> — é responsável por organizar a linha de produção, garantindo que os pedidos dos clientes sejam entregues dentro do prazo combinado. O analista de PCP acompanha a carteira de pedidos, informa aos representantes comerciais o andamento de cada encomenda e cadastra as informações dos produtos no sistema da empresa.
+        </p>
+        <p>
+          Certa semana, a fábrica recebeu uma grande demanda e precisou reorganizar a sequência de produção. O analista identificou que três pedidos estavam com risco de atraso e comunicou imediatamente os representantes responsáveis, que puderam avisar seus clientes com antecedência. Graças a essa postura proativa, os clientes não foram pegos de surpresa e a empresa preservou sua reputação no mercado.
+        </p>
+      </div>
+
+      <!-- Q1 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">01<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">De acordo com o texto, qual é a principal função do setor de PCP?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">Fabricar os produtos diretamente nas máquinas da fábrica.</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">Vender os produtos aos clientes finais e emitir notas fiscais.</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">Organizar a linha de produção para garantir a entrega dos pedidos no prazo.</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">Contratar e treinar novos funcionários para a empresa.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">02<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Ao identificar os pedidos com risco de atraso, o analista de PCP tomou a seguinte atitude:</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">Ignorou o problema e esperou os clientes reclamarem por conta própria.</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">Comunicou os representantes com antecedência para que avisassem os clientes.</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">Cancelou os pedidos sem avisar ninguém e reduziu a carteira da empresa.</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">Transferiu a responsabilidade pelo atraso para o setor de vendas.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">03<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">No texto, a palavra <em>"proativa"</em> descreve uma pessoa que:</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">Espera que os problemas se resolvam sozinhos antes de agir.</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">Age antes que os problemas se agravem, antecipando soluções.</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">Repassa todos os problemas ao supervisor sem tentar resolvê-los.</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">Ignora as situações difíceis para evitar conflitos no trabalho.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================= -->
+    <!-- PARTE 2 – RACIOCÍNIO LÓGICO   -->
+    <!-- ============================= -->
+    <div class="section">
+      <div class="section-label">
+        <span class="s-num">Parte 02</span>
+        <span class="s-title">Raciocínio Lógico</span>
+        <span class="s-tag">Q. 04 a 06 · 5 pts cada</span>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">04<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Em um setor de produção, os pedidos são atendidos conforme a seguinte regra de prioridade: <em>Urgente → Normal → Futuro</em>. Dentro da mesma prioridade, a ordem de chegada é respeitada. Quatro pedidos chegaram na sequência abaixo:<br><br>
+            <strong>Pedido A</strong> – Normal &nbsp;|&nbsp; <strong>Pedido B</strong> – Urgente &nbsp;|&nbsp; <strong>Pedido C</strong> – Futuro &nbsp;|&nbsp; <strong>Pedido D</strong> – Urgente<br><br>
+            Qual será a ordem de produção?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">A → B → C → D</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">B → D → A → C</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">D → B → A → C</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">B → A → D → C</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">05<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Um produto é fabricado em sequência de cores que se repete: <em>Vermelho → Azul → Verde → Vermelho → Azul → Verde → ...</em><br><br>Considerando que o primeiro item é vermelho, qual será a cor do <em>14º item</em> produzido?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">Vermelho</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">Azul</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">Verde</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">A sequência se encerra antes do 14º item.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">06<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Leia as afirmações e julgue a conclusão:<br><br>
+            • Todos os pedidos aprovados entram na fila de produção.<br>
+            • O Pedido X foi aprovado.<br><br>
+            Com base <em>apenas</em> nessas informações, é correto afirmar que:</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">O Pedido X ainda precisa de nova análise antes de entrar na fila.</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">O Pedido X entrou na fila de produção.</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">O Pedido X foi cancelado após a aprovação.</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">Não é possível determinar se o Pedido X entrou na fila.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================= -->
+    <!-- PARTE 3 – MATEMÁTICA          -->
+    <!-- ============================= -->
+    <div class="section">
+      <div class="section-label">
+        <span class="s-num">Parte 03</span>
+        <span class="s-title">Matemática</span>
+        <span class="s-tag">Q. 07 a 09 · 5 pts cada</span>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">07<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Uma fábrica produziu <em>1.200 peças</em> em um dia de trabalho. Ao final do turno, a equipe de qualidade constatou que <em>15%</em> dessas peças estavam com defeito e foram descartadas. Quantas peças ficaram aprovadas para entrega?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">180 peças</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">820 peças</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">1.020 peças</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">1.080 peças</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">08<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Uma matéria-prima custa <em>R$ 200,00</em> a caixa. O fornecedor oferece um <em>desconto de 20%</em> para compras acima de 10 caixas. Qual é o valor que a empresa pagará por caixa após o desconto?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">R$ 180,00</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">R$ 160,00</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">R$ 140,00</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">R$ 120,00</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">09<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Uma máquina produz <em>240 metros</em> de fitas por hora. Trabalhando <em>8 horas por dia</em>, em quantos dias completos essa máquina irá produzir <em>9.600 metros</em>?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">3 dias</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">4 dias</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">5 dias</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">6 dias</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================= -->
+    <!-- PARTE 4 – INFORMÁTICA         -->
+    <!-- ============================= -->
+    <div class="section">
+      <div class="section-label">
+        <span class="s-num">Parte 04</span>
+        <span class="s-title">Informática Básica</span>
+        <span class="s-tag">Q. 10 a 12 · 5 pts cada</span>
+      </div>
+
+      <!-- Q10 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">10<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">No <em>Microsoft Excel</em>, um analista deseja somar automaticamente os valores de produção registrados nas células <strong>B2</strong> até <strong>B8</strong>. Qual fórmula ele deve utilizar?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">=TOTAL(B2:B8)</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">=SOMA(B2:B8)</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">=CALCULAR(B2+B8)</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">=SOMAR(B2;B8)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">11<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Enquanto editava um documento no computador, um funcionário percebeu que apagou uma informação importante por engano. Qual atalho de teclado ele deve pressionar para <em>desfazer</em> a última ação?</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">Ctrl + S</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">Ctrl + C</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">Ctrl + Z</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">Ctrl + P</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="question-block">
+        <div class="q-header">
+          <div class="q-number">12<div class="q-pts">5 pts</div></div>
+          <div class="q-body">
+            <div class="q-text">Ao enviar um e-mail profissional, o campo <em>"CC"</em> (com cópia) é utilizado para:</div>
+            <div class="options">
+              <div class="option"><span class="opt-letter">A)</span><span class="opt-text">Enviar o e-mail de forma sigilosa, ocultando o destinatário dos demais.</span></div>
+              <div class="option"><span class="opt-letter">B)</span><span class="opt-text">Adicionar destinatários que receberão uma cópia visível do e-mail.</span></div>
+              <div class="option"><span class="opt-letter">C)</span><span class="opt-text">Anexar arquivos e documentos ao e-mail enviado.</span></div>
+              <div class="option"><span class="opt-letter">D)</span><span class="opt-text">Responder automaticamente para todos os envolvidos na mensagem.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ============================= -->
+    <!-- PARTE 5 – DISCURSIVAS         -->
+    <!-- ============================= -->
+    <div class="section">
+      <div class="section-label">
+        <span class="s-num">Parte 05</span>
+        <span class="s-title">Questões Discursivas</span>
+        <span class="s-tag">Q. 13 e 14 · 20 pts cada</span>
+      </div>
+
+      <!-- Q13 -->
+      <div class="discursive-block">
+        <div class="disc-header">
+          <div class="disc-num">13<div class="d-pts">20 pts</div></div>
+          <div class="disc-body">
+            <div class="disc-text">
+              Imagine que você trabalha em um setor de planejamento de uma empresa e recebe um e-mail de um representante comercial perguntando sobre o prazo de entrega de um pedido. Ao verificar o sistema, você percebe que o pedido está atrasado.<br><br>
+              <strong>Descreva como você agiria nessa situação.</strong> Considere: como responderia ao representante, quais informações você buscaria internamente e que atitudes tomaria para tentar resolver o problema.
+            </div>
+            <div class="answer-box">
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="discursive-block">
+        <div class="disc-header">
+          <div class="disc-num">14<div class="d-pts">20 pts</div></div>
+          <div class="disc-body">
+            <div class="disc-text">
+              O trabalho em um setor de planejamento e controle envolve lidar com muitas informações ao mesmo tempo: prazos, pedidos, cadastros e comunicações com diferentes áreas da empresa.<br><br>
+              <strong>O que você entende por organização no trabalho?</strong> De que forma uma pessoa organizada contribui para o bom funcionamento de um setor como esse? Dê ao menos um exemplo prático.
+            </div>
+            <div class="answer-box">
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+              <div class="answer-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- GABARITO OFICIAL -->
+    <div class="gabarito-sheet">
+      <div class="gab-title">Gabarito Oficial</div>
+      <div class="gab-sub">Exclusivo para o avaliador — não distribuir aos candidatos</div>
+      <div class="gab-row">
+        <div class="gab-cell">
+          <span class="gc-num">Q01</span>
+          <div class="gc-ans filled">C</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q02</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q03</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q04</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q05</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q06</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q07</span>
+          <div class="gc-ans filled">C</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q08</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q09</span>
+          <div class="gc-ans filled">C</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q10</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q11</span>
+          <div class="gc-ans filled">C</div>
+        </div>
+        <div class="gab-cell">
+          <span class="gc-num">Q12</span>
+          <div class="gc-ans filled">B</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="test-footer">
+      <div class="footer-left">Processo Seletivo Interno &nbsp;·&nbsp; Analista de PCP &nbsp;·&nbsp; Uso exclusivo do RH</div>
+      <div class="footer-right">Total: 100 pts</div>
+    </div>
+
+  </div><!-- /page -->
+
+</div>
+
+<script>
+  // Interactive bubble marking (screen only)
+  document.querySelectorAll('.option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const parent = opt.closest('.q-body');
+      parent.querySelectorAll('.option').forEach(o => o.style.background = '');
+      opt.style.background = 'rgba(232,25,44,.18)';
+      opt.style.borderColor = 'rgba(232,25,44,.5)';
+    });
+  });
+</script>
+</body>
+</html>
